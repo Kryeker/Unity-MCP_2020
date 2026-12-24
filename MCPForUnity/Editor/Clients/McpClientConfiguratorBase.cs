@@ -217,7 +217,7 @@ namespace MCPForUnity.Editor.Clients
                 var (entry, args, _) = ReadRegistration(original);
                 return IsManagedStdio(entry, args, out _) ? (entry, args, original) : default;
             }
-            catch (Exception ex) when (ex is JsonException or InvalidDataException)
+            catch (Exception ex) when (ex is JsonException || ex is InvalidDataException)
             {
                 // A partially edited registration is not a migration candidate.
                 return default;
@@ -236,7 +236,7 @@ namespace MCPForUnity.Editor.Clients
         {
             warning = null;
             if (entry?["command"] == null || args == null || entry["cwd"] != null
-                || (entry["env"] != null && entry["env"] is not JObject { Count: 0 }))
+                || (entry["env"] != null && !(entry["env"] is JObject envObj && envObj.Count == 0)))
                 return false;
 
             string command = (string)entry["command"];
@@ -249,10 +249,10 @@ namespace MCPForUnity.Editor.Clients
             }
 
             string file = Path.GetFileName(command.Replace('\\', '/'));
-            if (file is not ("uvx" or "uvx.exe" or "uv" or "uv.exe")) return false;
+            if (file != "uvx" && file != "uvx.exe" && file != "uv" && file != "uv.exe") return false;
 
             // v7 installed the embedded server under the user's UnityMCP data directory.
-            bool embedded = (file is "uv" or "uv.exe") && args.Length == 4 && args[0] == "run"
+            bool embedded = (file == "uv" || file == "uv.exe") && args.Length == 4 && args[0] == "run"
                 && args[1] == "--directory" && args[3] == "server.py";
             if (embedded)
             {
@@ -329,7 +329,7 @@ namespace MCPForUnity.Editor.Clients
                 return false;
 
             // Never discard custom headers or forward them to a different endpoint.
-            if (entry["headers"] != null && (entry["headers"] is not JObject headers
+            if (entry["headers"] != null && (!(entry["headers"] is JObject headers)
                 || headers.Properties().Any(p => p.Name != AuthConstants.ApiKeyHeader)))
                 return false;
 
@@ -537,7 +537,7 @@ namespace MCPForUnity.Editor.Clients
                 // These project overrides work with either transport. Other keys
                 // (including cwd or HTTP headers) may restrict a user-level switch.
                 if (project == null || project.Keys.All(key =>
-                        key is "startup_timeout_sec" or "tool_timeout_sec" or "enabled"))
+                        key == "startup_timeout_sec" || key == "tool_timeout_sec" || key == "enabled"))
                     _projectRegistrationPath = null;
 
                 var user = CodexConfigHelper.ReadRegistration(userPath);

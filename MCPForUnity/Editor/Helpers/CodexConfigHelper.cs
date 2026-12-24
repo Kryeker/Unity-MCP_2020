@@ -136,10 +136,10 @@ namespace MCPForUnity.Editor.Helpers
             var root = TryParseToml(toml) ?? throw new InvalidDataException($"Invalid Codex TOML in {path}.");
             if (!root.TryGetNode("mcp_servers", out var servers))
                 return null;
-            if (servers is not TomlTable table)
+            if (!(servers is TomlTable table))
                 throw new InvalidDataException($"Invalid mcp_servers table in {path}.");
             if (!table.TryGetNode("unityMCP", out var registration)) return null;
-            if (registration is not TomlTable unity)
+            if (!(registration is TomlTable unity))
                 throw new InvalidDataException($"Invalid unityMCP table in {path}.");
             return unity;
         }
@@ -153,11 +153,11 @@ namespace MCPForUnity.Editor.Helpers
             if ((file != "uvx" && file != "uvx.exe") ||
                 (command != file && command != MCPServiceLocator.Paths.GetUvxPath()))
                 return false;
-            if (!unity.TryGetNode("startup_timeout_sec", out var timeout) || timeout is not TomlInteger seconds || seconds.Value != 60
+            if (!unity.TryGetNode("startup_timeout_sec", out var timeout) || !(timeout is TomlInteger seconds) || seconds.Value != 60
                 || unity.Keys.Any(key => key != "command" && key != "args" && key != "startup_timeout_sec" && key != "env"))
                 return false;
             if (unity.TryGetNode("env", out var env) &&
-                (env is not TomlTable vars || !vars.Keys.SequenceEqual(new[] { "SystemRoot" })
+                (!(env is TomlTable vars) || !vars.Keys.SequenceEqual(new[] { "SystemRoot" })
                  || !MCPServiceLocator.Platform.IsWindows()
                  || GetTomlString(vars, "SystemRoot") != MCPServiceLocator.Platform.GetSystemRoot()))
                 return false;
@@ -188,7 +188,7 @@ namespace MCPForUnity.Editor.Helpers
                 Field("env_http_headers") != null || Field("bearer_token_env_var") != null)
                 return false;
             if (argsNode == null) return true;
-            if (argsNode is not TomlArray array || array.Children.Any(arg => arg is not TomlString))
+            if (!(argsNode is TomlArray array) || array.Children.Any(arg => !(arg is TomlString)))
                 return false;
             args = array.Children.Select(arg => arg.AsString.Value).ToArray();
             return true;

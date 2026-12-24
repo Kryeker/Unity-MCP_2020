@@ -24,7 +24,7 @@ namespace MCPForUnityTests.Editor.Clients
         private const string Unrelated = "# Keep this comment\nmodel = \"test\"\n";
         private const string Stdio = "[mcp_servers.unityMCP]\ncommand = \"custom\"\nargs = [\"serve\"]\n";
         private string _root, _user, _project;
-        private readonly Dictionary<string, string> _previousSettings = new();
+        private readonly Dictionary<string, string> _previousSettings = new Dictionary<string, string>();
         private TestCodex _client;
         private bool? _previousLock;
         private string Http => $"[mcp_servers.unityMCP]\nurl = \"{HttpEndpointUtility.GetMcpRpcUrl()}\"\n";

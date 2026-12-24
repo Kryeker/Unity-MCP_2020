@@ -19,7 +19,7 @@ namespace MCPForUnity.Editor.Services.AssetGen.Providers
             public byte[] KeyFingerprint;
         }
 
-        [SerializeField] private List<Ticket> _tickets = new();
+        [SerializeField] private List<Ticket> _tickets = new List<Ticket>();
 
         internal static byte[] Fingerprint(string key)
         {

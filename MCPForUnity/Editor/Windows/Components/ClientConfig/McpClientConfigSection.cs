@@ -11,11 +11,11 @@ using MCPForUnity.Editor.Helpers;
 using MCPForUnity.Editor.Models;
 using MCPForUnity.Editor.Services;
 using MCPForUnity.Editor.Setup;
+using MCPForUnity.Editor.Windows.Components;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-using MCPForUnity.Editor.Windows.Components;
 namespace MCPForUnity.Editor.Windows.Components.ClientConfig
 {
     /// <summary>
@@ -366,7 +366,7 @@ namespace MCPForUnity.Editor.Windows.Components.ClientConfig
         {
             // Codex has a Configure button but no Unregister action. Keep a custom
             // launch intact unless the user explicitly switches transports.
-            if (client.Status == McpStatus.Configured && client is not CodexMcpConfigurator)
+            if (client.Status == McpStatus.Configured && !(client is CodexMcpConfigurator))
                 client.Unregister();
             else if (client.Status != McpStatus.Configured ||
                      client.ConfiguredTransport != HttpEndpointUtility.GetCurrentServerTransport())
@@ -781,7 +781,7 @@ namespace MCPForUnity.Editor.Windows.Components.ClientConfig
 
             // Show actionable transport conflicts without automatically replacing the entry.
             if ((client.Status == McpStatus.VersionMismatch
-                || (client is CodexMcpConfigurator or JsonFileMcpConfigurator && client.Status == McpStatus.Error))
+                || ((client is CodexMcpConfigurator || client is JsonFileMcpConfigurator) && client.Status == McpStatus.Error))
                 && client is McpClientConfiguratorBase baseConfigurator)
             {
                 string mismatchReason = baseConfigurator.Client.configStatus;

@@ -35,7 +35,7 @@ namespace MCPForUnity.Editor.Services.AssetGen.Providers
         }
 
         private const string BaseUrl = "https://api.hyper3d.com/api/v2/";
-        internal RodinSession.Ticket Ticket = new();
+        internal RodinSession.Ticket Ticket = new RodinSession.Ticket();
         internal bool TerminalFailure { get; private set; }
         private int _incomplete;
         internal const string Unknown = "Rodin submission outcome unknown. Do not resubmit automatically.";

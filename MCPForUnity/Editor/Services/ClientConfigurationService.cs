@@ -65,7 +65,7 @@ namespace MCPForUnity.Editor.Services
                         string path = McpConfigurationHelper.GetClientConfigPath(codex.Client);
                         if (File.Exists(path) && CodexConfigHelper.TryParseCodexServer(
                                 File.ReadAllText(path), out var command, out var args) &&
-                            Path.GetFileName(command) is "uv" or "uv.exe" &&
+                            (Path.GetFileName(command) == "uv" || Path.GetFileName(command) == "uv.exe") &&
                             args?.Length == 4 && args[0] == "run" && args[1] == "--directory" && args[3] == "server.py")
                         {
                             summary.FailureCount++;

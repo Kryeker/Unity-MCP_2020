@@ -560,7 +560,7 @@ namespace MCPForUnityTests.Editor.AssetGen
 
         private sealed class DelayedTransport : IHttpTransport
         {
-            public readonly TaskCompletionSource<HttpResult> First = new();
+            public readonly TaskCompletionSource<HttpResult> First = new TaskCompletionSource<HttpResult>();
             private int count;
             public Task<HttpResult> SendAsync(HttpRequestSpec spec, CancellationToken ct)
                 => count++ == 0 ? First.Task : Task.FromResult(Models(Endpoint(Music)));
