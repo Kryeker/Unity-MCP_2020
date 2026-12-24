@@ -61,6 +61,7 @@ namespace MCPForUnity.Editor.Security
             }
             catch
             {
+                if (providerId == "rodin") throw new InvalidOperationException("Cannot read the saved Rodin credential.");
                 return false;
             }
         }
